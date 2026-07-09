@@ -72,9 +72,7 @@ export function FlowPage() {
       <main>
         <section className="flow-hero" aria-labelledby="hero-title">
           <div className="flow-top-node glass-disc">
-            <span className="eyebrow">Top</span>
             <h1 id="hero-title">Energy Abundance</h1>
-            <p>Source flow</p>
           </div>
           <div className="flow-spine" aria-hidden="true" />
           <div className="flow-intro">

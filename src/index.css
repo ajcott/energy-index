@@ -98,7 +98,6 @@ button {
   padding: 42px 0 4px;
 }
 
-.glass-disc,
 .glass-panel,
 .bucket-node,
 .flow-controls button,
@@ -106,6 +105,25 @@ button {
   border: 1px solid #2a2a2a;
   background: #030303;
   box-shadow: none;
+}
+
+.glass-disc {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.04) 42%,
+      rgba(255, 255, 255, 0.02) 100%
+    ),
+    rgba(18, 18, 18, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 12px 36px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 
 .flow-top-node {
@@ -122,7 +140,7 @@ button {
 
 .flow-top-node h1 {
   width: 78%;
-  margin: 13px auto 11px;
+  margin: 0 auto;
   color: #fff;
   font-size: clamp(16px, 1.55vw, 22px);
   font-weight: 500;
@@ -131,20 +149,11 @@ button {
   text-transform: uppercase;
 }
 
-.flow-top-node p {
-  margin: 0;
-  color: #777;
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
 .flow-spine {
-  width: 1px;
+  width: 2px;
   height: 68px;
-  background: #1f1f1f;
+  background: linear-gradient(180deg, #6a6a6a 0%, #3a3a3a 100%);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.08);
 }
 
 .flow-intro {
@@ -163,9 +172,10 @@ button {
   top: 0;
   bottom: 86px;
   left: 50%;
-  width: 1px;
+  width: 2px;
   transform: translateX(-50%);
-  background: #171717;
+  background: linear-gradient(180deg, #5c5c5c 0%, #3f3f3f 55%, #2e2e2e 100%);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.06);
 }
 
 .gate-row {
@@ -189,18 +199,21 @@ button {
   position: absolute;
   top: 50%;
   width: min(18vw, 170px);
-  height: 1px;
-  background: #171717;
+  height: 2px;
+  background: linear-gradient(90deg, #5a5a5a 0%, #3a3a3a 100%);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.05);
 }
 
 .gate-row--left .gate-branch {
   left: 50%;
   transform: translate(-100%, -50%);
+  background: linear-gradient(90deg, #3a3a3a 0%, #5a5a5a 100%);
 }
 
 .gate-row--right .gate-branch {
   right: 50%;
   transform: translate(100%, -50%);
+  background: linear-gradient(90deg, #5a5a5a 0%, #3a3a3a 100%);
 }
 
 .gate-disc {
@@ -216,15 +229,28 @@ button {
   text-align: center;
   transition:
     border-color 160ms ease,
-    background-color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease,
     color 160ms ease;
 }
 
 .gate-disc:hover,
 .gate-disc:focus-visible,
 .gate-disc.is-active {
-  border-color: #9a9a9a;
-  background: #080808;
+  border-color: rgba(255, 255, 255, 0.42);
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.08) 45%,
+      rgba(255, 255, 255, 0.04) 100%
+    ),
+    rgba(28, 28, 28, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 14px 40px rgba(0, 0, 0, 0.4);
   outline: none;
 }
 
@@ -258,7 +284,7 @@ button {
   width: fit-content;
   margin: 12px auto 0;
   padding: 10px 13px;
-  border-radius: 6px;
+  border-radius: 10px;
   color: #fff;
   font-size: 9px;
   font-weight: 700;
@@ -279,7 +305,7 @@ button {
   grid-template-columns: minmax(0, 1fr) minmax(240px, 340px);
   gap: 30px;
   padding: 28px 30px;
-  border-radius: 0;
+  border-radius: 12px;
 }
 
 .selected-gate h2,
@@ -330,7 +356,7 @@ button {
   align-items: center;
   gap: 8px;
   min-height: 34px;
-  border-radius: 6px;
+  border-radius: 10px;
   color: #fff;
   padding: 0 13px;
   font-size: 9px;
@@ -378,7 +404,7 @@ button {
   gap: 6px;
   width: 100%;
   min-height: 54px;
-  border-radius: 6px;
+  border-radius: 10px;
   color: #fff;
   padding: 12px 16px 12px 42px;
   text-align: left;
@@ -428,7 +454,7 @@ button {
 .source-panel {
   min-width: 0;
   padding: 30px;
-  border-radius: 0;
+  border-radius: 12px;
 }
 
 .source-panel h3 {
