@@ -96,7 +96,7 @@ export const gates: Gate[] = [
     id: 'g1c',
     code: 'G1(c)',
     shortLabel: 'Cost',
-    fullName: 'Marginal Cost of Firm Electricity',
+    fullName: 'Cost',
     gateType: 'Core gate - Proxy / constructed metric',
     gateAsWritten:
       '<$0.02/kWh marginal cost of firm electricity, population-weighted >=50% global.',
