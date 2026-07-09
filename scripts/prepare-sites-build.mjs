@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -9,7 +9,12 @@ const serverDir = join(distDir, 'server')
 mkdirSync(serverDir, { recursive: true })
 mkdirSync(join(distDir, '.openai'), { recursive: true })
 
-cpSync(join(root, '.openai', 'hosting.json'), join(distDir, '.openai', 'hosting.json'))
+const hosting = JSON.parse(readFileSync(join(root, '.openai', 'hosting.json'), 'utf8'))
+
+writeFileSync(
+  join(distDir, '.openai', 'hosting.json'),
+  `${JSON.stringify({ project_id: hosting.project_id }, null, 2)}\n`,
+)
 
 writeFileSync(
   join(serverDir, 'index.js'),
